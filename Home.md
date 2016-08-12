@@ -1,4 +1,4 @@
-_Welcome to the UserCredential wiki!_ 
+_Welcome to the UserCredential Wiki ._
 
 _One of the security weaknesses of many systems is in the way they allow to create user passwords._
 
