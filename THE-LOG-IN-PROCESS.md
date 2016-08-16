@@ -1,4 +1,4 @@
-###THE LOG IN PROCESS
+_**THE LOG IN PROCESS**_
 - User visits Login View
 
 - Login View loads Login Form
