@@ -10,8 +10,10 @@ _**THE LOG IN PROCESS**_
 
 - Log in Manager authenticates username / password via the PHP UserCredential package
 
-`If authentication details have been verified then Build the userProfile array as required by PHP UserCredential`
-`Get the users Account state from userProfile array`
+    If authentication details have been verified Then
+        Build the userProfile array as required by PHP UserCredential
+
+    Get the users Account state from userProfile array`
 
 `If users account state is \USERCREDENTIAL_ACCOUNTSTATE_SUSPENDED thenLoad notification on user interface that account is suspended  `
                 
