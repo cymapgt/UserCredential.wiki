@@ -1,7 +1,7 @@
 _**THE LOG IN PROCESS**_
-- User visits Login View
+    User visits Login View
 
-- Login View loads Login Form
+    Login View loads Login Form
 
 - User fills in username and password then Submits Form
 
