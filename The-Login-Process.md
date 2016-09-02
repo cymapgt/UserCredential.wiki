@@ -1,4 +1,5 @@
 _**THE LOG IN PROCESS**_
+
     User visits Login View
 
     Login View loads Login Form
