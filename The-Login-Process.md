@@ -16,7 +16,8 @@ _**THE LOG IN PROCESS**_
 
     Get the users Account state from userProfile array`
 
-`If users account state is \USERCREDENTIAL_ACCOUNTSTATE_SUSPENDED thenLoad notification on user interface that account is suspended  `
+`If users account state is \USERCREDENTIAL_ACCOUNTSTATE_SUSPENDED Then
+  Load notification on user interface that account is suspended  `
                 
 
                   `Exit`
@@ -52,7 +53,7 @@ _**THE LOG IN PROCESS**_
                 
 
                    `Try`
-`Validate Policy of the User Profile (Provided by validatePolicy() method of Openbiz-Cubi plugin). Based on the state, it will validate for password expiry  `
+                        `Validate Policy of the User Profile (Provided by validatePolicy() method of Openbiz-Cubi plugin). Based on the state, it will validate for password expiry  `
                 
 
                     `Catch UserCredentialException`
