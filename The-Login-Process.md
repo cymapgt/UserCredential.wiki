@@ -4,11 +4,11 @@ _**THE LOG IN PROCESS**_
 
     Login View loads Login Form
 
-- User fills in username and password then Submits Form
+    User fills in username and password then Submits Form
 
-- Log in Form submits data to the Log in Manager class (AJAX, POST)
+    Log in Form submits data to the Log in Manager class (AJAX, POST)
 
-- Log in Manager authenticates username / password via the PHP UserCredential package
+    Log in Manager authenticates username / password via the PHP UserCredential package
 
     If authentication details have been verified Then
 
