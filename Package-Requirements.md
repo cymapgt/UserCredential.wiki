@@ -1,6 +1,7 @@
 # **Initialization**
 ## REQUIREMENT
 The service should be initialized with an array containing username, password,hash algorithm, password_history,  date_joined array log,is_locked,time_locked, is_first_login_after_reset
+
 ### DESIGN
 - private array userprofile
 
@@ -21,8 +22,6 @@ The class should have a default (and base) password entropy setting, for which i
 #### NOTES
 - Store default settings
 
-
-
 - The array indices          
 
 ***
@@ -32,11 +31,9 @@ The class should have a default (and base) password entropy setting, for which i
 minimum password length
 
 ***
-
       array           uppercase         
                       bool         toggle    
                       int              min_upper_len    
-
 
 #### NOTES
 - the uppercase settings
@@ -45,102 +42,133 @@ minimum password length
 
 ***
 
-
       array   lowercase         
                       bool     toggle         
-                      int         min_lower_len           
-
-
-      array    numbers         
-                       bool     toggle          
-                       int       min_numbers_len         
-
-
-
-      array   special        
-                      bool     toggle        
-                      int         min_special_len       
- 
-
-- final protected bool override attribute
-- private initialize base entropy
-
-## NOTES
-
+                      int         min_lower_len
+           
+####NOTES
 - the lowercase settings
 
 - toggle this on or off
 
 - number of chars required of lower, or 0 means no restriction (at least one)
 
+***
+      array    numbers         
+                       bool     toggle          
+                       int       min_numbers_len         
+
+#### NOTES
 - the numbers settings
 
 - toggle this on or off
 
 - number of digits required of numbers, or 0 means no restriction (at least one)
 
+***
+      array   special        
+                      bool     toggle        
+                      int         min_special_len 
+      
+#### NOTES
 - the special character settings
 
 - toggle this on or off
 
-- number of  special chars required of lower, or 0 means no restriction (at least one)
+- number of  special chars required of lower, or 0 means no restriction (at least one) 
+
+***
+       Final protected bool override attribute
+#### NOTE
 
 - allow the base entropy usage to be overridden e.g. in a case where we are not in production environment
 
+***
+
+       Private initialize base entropy
+#### NOTE
+
 - method to initialize the base entropy to the default settings which are a minimum requirement
+
+***
+
+       Final protected get base entropy, returns the entropy array as an array
+#### NOTE
 
 - method to return the base entropy data structure
 
-- final protected get base entropy, returns the entropy array as an array
+***
 
 ##REQUIREMENT 2
 The user defined entropy setting should be a mirror of the base entropy setting
 
 ## DESIGN
-- private array attribute
-
-- final protected set udf entropy, accepts array or object implementing Array Access interface
-
-- final protected get udf entropy, returns the entropy array as an array
-
-## NOTES
+       Private array attribute
+#### NOTE
 - store udf settings
 
-- method to store a user array of requirements 
+***
+       Final protected set udf entropy, accepts array or object implementing Array Access interface
 
+#### NOTE
+- method to store a user array of requirements
+
+***
+       Final protected get udf entropy, returns the entropy array as an array
+
+#### NOTE
 - return the udf entropy array as an array
 
-  
-##REQUIREMENT 3
+***
+
+## REQUIREMENT 3
 There should be a flag that allows the use of this base password entropy setting to be overridden, to check if the udf is weaker and revert to the base, or to return an error if udf setting is not of required level
 
-##DESIGN
-- final protected set base entropy override
+### DESIGN
 
-- final protected get base entropy override
+       Final protected set base entropy override
 
-##NOTES
+#### NOTE
 - set the toggle flag that switches base entropy enforcement on or off
 
+***
+       Final protected get base entropy override
+
+#### NOTE
 - get the current value of the toggle flag that switches base entropy enforcement on or off
 
+***
+
 ##REQUIREMENT 4
+
 There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found in a password
 
 ##DESIGN
-- private array  or implements Array Interface entropyValidationResults
 
-- get entropyValidationResults
+       Private array  or implements Array Interface entropyValidationResults
 
-- final protected validate entropy
-
-- private regex build pattern
-
-##NOTES
+#### NOTE
 - store results of the validation as we perform them one by one
 
+***
+
+       Get entropyValidationResults
+
+#### NOTE
 - Get entropy validation results from the private array
 
+***
+       
+       Final protected validate entropy
+
+##### NOTE
 - validate the entropy of a provided password
 
+***
+
+       Private regex build pattern
+
+#### NOTE
 - build a snippet of regex for validation
+
+***
