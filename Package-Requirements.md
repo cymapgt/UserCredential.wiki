@@ -18,12 +18,24 @@ The class should have a default (and base) password entropy setting, for which i
 ## DESIGN
 - private array attribute
 
+#### NOTES
+- Store default settings
+
 - The array indices          
-      int        min_pass_len   
+
+int        min_pass_len   
+
+#### NOTES
+minimum password length
 
       array           uppercase         
                       bool         toggle    
                       int              min_upper_len    
+
+#### NOTES
+- the uppercase settings
+- toggle this on or off
+- number of chars required of upper, or  means no restriction (at least one)
 
 
       array   lowercase         
@@ -46,15 +58,6 @@ The class should have a default (and base) password entropy setting, for which i
 - private initialize base entropy
 
 ## NOTES
-- store default settings
-
-- minimum password length
-
-- the uppercase settings
-
-- toggle this on or off
-
-- number of chars required of upper, or  means no restriction (at least one)
 
 - the lowercase settings
 
