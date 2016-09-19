@@ -46,7 +46,7 @@ minimum password length
                       bool     toggle         
                       int         min_lower_len
            
-####NOTES
+#### NOTES
 - the lowercase settings
 
 - toggle this on or off
@@ -140,7 +140,6 @@ There should be a flag that allows the use of this base password entropy setting
 ***
 
 ##REQUIREMENT 4
-
 There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found in a password
 
 ##DESIGN
@@ -172,3 +171,59 @@ There should be an error message string builder that brings up the error message
 - build a snippet of regex for validation
 
 ***
+# **Simultaneous Logins**
+
+## REQUIREMENT 1
+Add ability to choose number of simultaneous logins allowed for users
+
+### DESIGN
+
+        Private userSimultaneousLogins (with setter and getter)
+
+#### NOTE
+- Attribute that stores the users simultanesous login limit, whose default is 1
+
+***
+        Private groupSimultaneousLogin (with setter and getter)
+
+#### NOTE
+- Attribute that stores the groups simultanesous login limit, whose default is 
+0 (all users in a group can access)
+
+***
+        Private maxUserSimultaneousLogins (with setter and getter)
+
+#### NOTE
+- Attribute that stores maximum simultaneous logins user can have. This defaults to 2
+
+***
+        Private maxGroupSimultaneousLogins (with setter and getter)
+#### NOTE
+- Attribute that stores maximum simultanesous logins group users can have. This defaults to 0. No maximum (allow all users in the group)
+
+***
+
+## REQUIREMENT 2
+There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the maximum allowed logins
+
+### DESIGN
+        Private array or implements Array Interface maxloginValidationResults
+
+#### NOTE
+- store results of the validation as we perform them one by one
+
+***
+        Get maxloginValidationResults
+
+#### NOTE
+- Get entropy validation results from the private array
+
+***
+        Final protected validate Maxlogins
+
+#### NOTE
+- validate the validity of  the max logins
+
+***
+# **Login Devices**
+
