@@ -21,20 +21,22 @@ The class should have a default (and base) password entropy setting, for which i
 #### NOTES
 - Store default settings
 
-***
+
 
 - The array indices          
 
+***
     int min_pass_len   
 
 #### NOTES
 minimum password length
 
+***
+
       array           uppercase         
                       bool         toggle    
                       int              min_upper_len    
 
-***
 
 #### NOTES
 - the uppercase settings
