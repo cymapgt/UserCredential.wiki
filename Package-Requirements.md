@@ -15,15 +15,17 @@ A method which initializes the users data, as well as validate it. It is key as 
 ## REQUIREMENT 1
 The class should have a default (and base) password entropy setting, for which if any weaker one is set shall not be accepted.    
 
-## DESIGN
-- private array attribute
+### DESIGN
+    private array attribute
 
 #### NOTES
 - Store default settings
 
+***
+
 - The array indices          
 
-int        min_pass_len   
+    int min_pass_len   
 
 #### NOTES
 minimum password length
@@ -32,10 +34,14 @@ minimum password length
                       bool         toggle    
                       int              min_upper_len    
 
+***
+
 #### NOTES
 - the uppercase settings
 - toggle this on or off
 - number of chars required of upper, or  means no restriction (at least one)
+
+***
 
 
       array   lowercase         
