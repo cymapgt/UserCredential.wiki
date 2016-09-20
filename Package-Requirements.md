@@ -226,4 +226,62 @@ There should be an error message string builder that brings up the error message
 
 ***
 # **Login Devices**
+## REQUIREMENT 1
+Add ability to choose the  particular devices users are supposed to log in from
+
+### DESIGN
+        Private array / (Implements ArrayInterface) userDevices (with setter and getter)
+
+#### NOTE
+- Attribute that stores the devices user is allowed to login from . Default is 1, which means any device. 0 means none of the devices in a device group. Device groups are OS (operating system), Browsers, Tablets, Mobiles
+
+***
+        Private array / (Implements ArrayInterface) groupDevices (with setter and getter)
+
+#### NOTE
+- Attribute that stores the devices user is allowed to login from. Default is 1, which means any device. 0 means none of the devices in a device group. Device groups are OS (operating system), Browsers, Tablets, Mobiles. All user groups will be analyzed and the strongest group chosen e.g. guest profile cannot overdo stronger profile
+
+***
+## REQUIREMENT 2
+There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the allowed login devices
+
+### DESIGN
+        Private array or implements Array Interface userdeviceValidationResults
+
+#### NOTE
+- store results of the validation as we perform them one by one
+
+***
+        Get userdeviceValidationResults
+
+#### NOTE
+- Get user device validation results from the private array
+
+***
+        Final protected validate userDevices
+
+#### NOTE
+- Validate the validity of  the allowed devices
+
+***
+# **Login Host / IP**
+## REQUIREMENT 1
+Add ability to choose user allowed login IP/host
+
+### DESIGN
+        Private array / (Implements ArrayInterface) userHosts (with setter and getter)
+#### NOTE
+- Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These supercede group settings Should have two indices
+  - hosts
+  - addresses
+
+***
+        Private array / (Implements ArrayInterface) groupHosts (with setter and getter)
+#### NOTE
+- Attribute that stores the hosts a group is allowed to log in from. Can be IP addresses or host names (We’ll need to call helper function to validate these names). 
+
+***
+## REQUIREMENT 2
+There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the allowed login hosts
+### DESIGN
 
