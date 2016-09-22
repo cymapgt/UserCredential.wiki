@@ -284,4 +284,74 @@ Add ability to choose user allowed login IP/host
 ## REQUIREMENT 2
 There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the allowed login hosts
 ### DESIGN
+        Private array or implements Array Interface hostValidationResults
+#### NOTE
+- Store results of the validation as we perform them one by one
+
+***
+        Get hostValidationResults
+#### NOTE
+- Get user device validation results from the private array
+
+***
+        Final protected validate userHosts
+#### NOTE
+- validate the validity of  the allowed devices
+
+***
+# **Allowed Login Days and Time, and Tenor**
+
+## REQUIREMENT 1
+Add ability to choose user  allowed login days and time
+### DESIGN
+        Private array / (Implements ArrayInterface) userDays (with setter and getter)
+#### NOTE
+- The days a user is allowed to log in. These are 0-6, with 0 being Monday. Should have indices of 0,1,2,3,4,5,6
+
+***
+        Private array / (Implements ArrayInterface) groupDays (with setter and getter)
+#### NOTE
+- These are the days a users group is allowed to log in. These are 0-6. They will be aggregated to determine total login days e.g. can be allowed to log in monday to wed in accounts, and thur to fri in risk (intern), cummulating in mon to fri access
+
+***
+        Private array / (Implements ArrayInterface) userTime (with setter and getter)
+#### NOTE
+- The start and end time of a users log in allowance. Array indices are “start” and “end”, which take time string e.g. 07:00 and 23:59. These supercede group times
+
+***
+        Private array / (Implements ArrayInterface) groupTime (with setter and getter)
+#### NOTES
+- The start and end time of a users log in allowance. Array indices are “start” and “end”, which take time string e.g. 07:00 and 23:59
+
+- Stage 2: Allow identifyign which group profile is in the current session, including resolving conflicts with multiple groups allowed based on day and time. Before that, users must belong to one group
+
+***
+       Private integer userTenor (with setter and getter)
+#### NOTE
+- This is an integer, representing the users tenor. 0 means permanent user, and is the default. It supercedes group tenor
+
+***
+        Private integer groupTenor (with setter and getter)
+#### NOTE
+- This is an integer, representing the  groups tenor. 0 means permanent users and is the default.
+
+***
+## REQUIREMENT 2
+There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the login days allowed
+### DESIGN
+         Private array or implements Array Interface hostValidationResults
+#### NOTE
+- store results of the validation as we perform them one by one
+
+***
+        Get hostValidationResults
+#### NOTE
+- Get user device validation results from the private array
+
+***
+        Final protected validate userHosts
+#### NOTE
+- validate the validity of  the allowed devices
+
+***
 
