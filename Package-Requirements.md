@@ -499,7 +499,7 @@ Indices are (defined constants or enums)
         Protected function unlockUse
 ***
 
-## Requirement 2
+## REQUIREMENT 2
 There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the login days allowed
 ### DESIGN
         Private array or implements Array Interface lockoutValidationResults
@@ -544,3 +544,97 @@ Password expiry frequency component
         Private int basePasswordRepeats
 #### NOTE
 - The base password repeats counter, which is default 5. If you use a value less than 5, then this attribute will be used as the password repeats limit
+
+***
+# **The password hash algorithm should be at least sha256**
+
+## REQUIREMENT
+The password hash algorithm should be at least sha256
+### DESIGN
+        Private array safeHashAlgorithms[]
+#### NOTE
+- Array to store safe password has algorithms. Algorithms such as md5 and sha1 will not be included
+
+***
+        Private string baseHashAlgorithm
+#### NOTE
+- The default hash algorithm “sha256” as at time of writing
+
+***
+        Private string udfHashAlgorithm (with setter and getter) * add other stuff like password salting etc
+#### NOTE
+- The user defined hash algorithm
+
+***
+# **Enforce simple password option when an admin is resetting a users account**
+
+## REQUIREMENT
+Simple password option
+### DESIGN
+        Private bool simplePasswordOption
+#### NOTE
+- Toggle simple password option on and off. The instruction that this is a password reset is if an actual user who is admin sets password for another user. Admin cannot do this for admin but merely reset the password
+
+***
+        Private string baseHashAlgorithm
+#### NOTE
+- The default hash algorithm “sha256” as at time of writing
+
+***
+        Private string udfHashAlgorim (with setter and getter)  * add other stuff like password salting etc
+#### NOTE
+- The user defined hash algorithm
+
+***
+
+# **Enforce password change on first log in when an admin changes a users account (not negotiable)**
+## REQUIREMENT
+Enforce password change on first log in when an admin changes a users account (not negotiable)
+### DESIGN
+        Private bool isFirstLoginAfterReset
+#### NOTE
+- Set to true if this is the users first login. This is determined by the system which stores this param in a secure table database side, and flushes the table often
+
+***
+        Private function verifyFirstLoginAfterReset()
+#### NOTE
+- Function to verify if this is the first log in after password reset
+
+***
+        Private function expirePendingReset()
+#### NOTE
+- Expire this password reset and set user status to suspended
+
+***
+        Private int firstLoginAfterResetWaitSeconds
+#### NOTE
+- Number of seconds to wait for a user to reset his account before locking it again
+
+***
+# **Enforce simple password generator**
+## REQUIREMENT
+Enforce simple password generator when resetting user accounts
+### DESIGN
+        Private bool usingSimplePassword
+#### NOTE
+- If set to true, allows simpler password to be set for user and skip the rigorous validation that would usually take place
+
+***
+        Private bool usingSimpleGenerator
+#### NOTE
+- Set to true for app to generate a simple password, which admin can then send ot user
+
+***
+        Private    intbaseSimpleGeneratorLength
+#### NOTE
+- The base length for a simple generated password, which is random. Should be 4 digits
+
+***
+        Private int udfSimpleGeneratorLength
+#### NOTE
+- Udf length for simple generated password, which is random. Will be discarded if less than 4 digits
+
+***
+
+
+
