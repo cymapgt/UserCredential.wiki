@@ -439,6 +439,7 @@ Get lockoutValidationResults
 
 ***
 # **Two factor authentication and RSA One time Password and LDAP**
+
 ## REQUIREMENT 1
 Implement Two factor authentication and RSA one time password option
 ### DESIGN
@@ -465,3 +466,81 @@ Indices are (defined constants or enums)
  - OATH_HOTP
  - OATH_TOTP
  - SECURID
+
+***
+        Protected function authenticateLogin()
+#### NOTE
+- This method implements strategy pattern by deciding which authentication methodology to call based on the settings
+
+***
+### DESIGNS
+        Private function authenticatePasswordLogin()
+***
+        Private function authenticateLdapLogin()
+***
+        Private function authenticateOathTokengridLogin()
+***
+        Private function authenticateOathHotpLogin()
+***
+        Private function authenticateOathTotpLogin()
+***
+        Private function authenticateOathSecuridLogin()
+***
+        Private function authenticateLdapLogin()
+***
+        Private function authenticatePasswordLogin()
+***
+        Private integer attemptsThreshhold (with setter and getter)
+***
+        Private array or implements Array Interface userLockoutRules
+***
+        Private function lockUser
+***
+        Protected function unlockUse
+***
+
+## Requirement 2
+There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the login days allowed
+### DESIGN
+        Private array or implements Array Interface lockoutValidationResults
+#### NOTE
+- Store results of the validation as we perform them one by one
+
+***
+        Get lockoutValidationResults
+#### NOTE
+- Get user lockout validation results from the private array
+
+***
+        Final protected validate lockoutt
+#### NOTE
+- validate the validity of  the users lockout situation
+
+***
+# **Password expiry frequency component**
+## REQUIREMENT 1
+Password expiry frequency component
+### DESIGN
+        Private array passwordHistory[]
+#### NOTE
+- The password history of the user
+
+***
+        Private int udfPasswordValidityDays (with setter and getter)
+#### NOTE
+- The days for which a password is valid (with setter and getter)
+
+***
+        Private int basePasswordValidityDays
+#### NOTE
+- This is base validity days, which is set to 45 days. Shorter period will be used if set in udf
+
+***
+        Private int udfPasswordRepeats (with setter and getter)
+#### NOTE
+- User defined password repeat attempts
+
+***
+        Private int basePasswordRepeats
+#### NOTE
+- The base password repeats counter, which is default 5. If you use a value less than 5, then this attribute will be used as the password repeats limit
