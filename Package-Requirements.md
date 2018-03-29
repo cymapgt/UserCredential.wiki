@@ -3,8 +3,7 @@
 
 Facilitate use of a userProfileMap that maps this services settings to the frameworks in use, e.g. Cubi, CodeIgneiter, CakePHP userprofile objects/arrays
 
-
-|CODE   |   MESSAGE|
+|REQUIREMENT   |   DESIGN|DESCRIPTION|
 |---|---|
 | 1000 | The user profile is not properly initialized  |
 | 1001 | The entropy object should be an array or implement ArrayAccess interface  |
