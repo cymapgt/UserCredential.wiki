@@ -6,4 +6,7 @@ Facilitate use of a userProfileMap that maps this services settings to the frame
 |REQUIREMENT   |   DESIGN|DESCRIPTION|
 |---|---|---|
 | The service should be initialized with an array containing username, password,hash algorithm, password_history,  date_joined array log,is_locked,time_locked, is_first_login_after_reset | private array userprofile | an array to store all the users data |
-| | final protected initializeProfile|a method which initializes the users data, as well as validate it. It is key as it initializes the service with external data. User must manipulate their userprofile map to enable this service utilize it |
+| | final protected initializeProfile|a method which initializes the users data, as well as validate it. It is key as it initializes the service with external data. User must manipulate their userprofile map to enable this service utilize it |store default settings|
+
+
+
